@@ -2,8 +2,6 @@
 
 A desktop app that classifies a message as spam or not spam. It cleans and lemmatizes the text with NLTK, turns it into word counts with scikit-learn's `CountVectorizer`, and classifies it with a `LinearSVC` model. The interface is built with Tkinter.
 
-[Quick start](#quick-start) · [How it works](#how-it-works) · [Project structure](#project-structure) · [MIT license](LICENSE)
-
 ## Quick start
 
 You need Python 3.8 or later with Tkinter, which ships with the standard Python installers.
@@ -51,3 +49,7 @@ spam_nlp/          Saved vectorizer and model
 ## Built with
 
 Python, scikit-learn, NLTK, pandas and Tkinter.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
