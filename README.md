@@ -1,168 +1,53 @@
-# 📧 Spam Email Detector
+# Spam Email Detector
 
-<div align="center">
-  
-  ![Python](https://img.shields.io/badge/Python-3.7+-blue.svg)
-  ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-NLP-green.svg)
-  ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
-  
-  <img src="https://user-images.githubusercontent.com/74038190/212284087-bbe7e430-757e-4901-90bf-4cd2ce3e1852.gif" width="400">
-  
-  **A powerful machine learning application to detect spam emails using Natural Language Processing**
+A desktop app that classifies a message as spam or not spam. It cleans and lemmatizes the text with NLTK, turns it into word counts with scikit-learn's `CountVectorizer`, and classifies it with a `LinearSVC` model. The interface is built with Tkinter.
 
-</div>
+[Quick start](#quick-start) · [How it works](#how-it-works) · [Project structure](#project-structure) · [MIT license](LICENSE)
 
-## 🌟 Features
+## Quick start
 
-- **🤖 Machine Learning** - Uses Support Vector Classification to detect spam with high accuracy
-- **📊 NLP Processing** - Advanced text preprocessing including tokenization, lemmatization, and stopword removal
-- **🎨 Modern UI** - Clean, intuitive interface built with Tkinter
-- **⚡ Real-time Analysis** - Instant classification of email text
-- **🔄 Retrainable Model** - Can be retrained with new data to improve accuracy
+You need Python 3.8 or later with Tkinter, which ships with the standard Python installers.
 
-## 📋 Table of Contents
-
-- [Installation](#-installation)
-- [Usage](#-usage)
-- [How It Works](#-how-it-works)
-- [Project Structure](#-project-structure)
-- [Technologies Used](#-technologies-used)
-- [License](#-license)
-
-## 🚀 Installation
-
-### Prerequisites
-
-- Python 3.7 or higher
-- pip package manager
-
-### Setup
-
-1. **Clone the repository**
-
-   ```bash
-   git clone https://github.com/burhanaqeel/SpamEmailDetector.git
-   ```
-
-2. **Create and activate a virtual environment**
-
-   ```bash
-   # Create virtual environment
-   python -m venv venv
-   
-   # Activate virtual environment
-   # On Windows:
-   venv\Scripts\activate
-   
-   # On macOS/Linux:
-   source venv/bin/activate
-   ```
-
-   > **IMPORTANT**: The virtual environment **MUST** be activated before running any scripts in this project. All scripts will check for this and refuse to run if the virtual environment is not active.
-
-3. **Install dependencies**
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-## 🎮 Usage
-
-### Quick Start
-
-The easiest way to run the application is using the provided runner script:
-
-```bash
+```sh
+git clone https://github.com/burhanaqeel/spam-email-detector.git
+cd spam-email-detector
+python -m venv venv
+venv\Scripts\activate        # Windows
+source venv/bin/activate     # macOS and Linux
+pip install -r requirements.txt
 python run.py
 ```
 
-This will display a menu with options to:
-1. Convert the data file
-2. Run the GUI application
-3. Run the command-line test
-4. Exit
+The scripts check for an active virtual environment and stop if there is none.
 
-### Data Preparation
+`run.py` opens a menu with three options:
 
-Before running the application for the first time, convert the data file to the proper format:
+| Option | Script | What it does |
+| --- | --- | --- |
+| Convert data | `convert_data.py` | Normalizes the dataset into `mail_data.csv` |
+| GUI | `spam_detector.py` | Opens the desktop app, training the model first if no saved model exists |
+| Command line | `test_model.py` | Classifies one message: `python test_model.py "Your text here"` |
 
-```bash
-python convert_data.py
+## How it works
+
+1. **Preprocessing.** The text is lowercased and stripped of special characters, and each word is lemmatized. The 20 most frequent words and all words that appear only once are removed.
+2. **Vectorizing.** `CountVectorizer` builds a bag-of-words representation.
+3. **Training.** A `LinearSVC` is trained on 70% of the data. A classification report for the other 30% is printed to the console.
+4. **Saving.** The vectorizer and model are pickled to `spam_nlp/cv.pkl` and `spam_nlp/svm.pkl`. The app and the command-line tool load them from there.
+
+The dataset in `mail_data.csv` has about 5,500 labelled messages (`ham` or `spam`).
+
+## Project structure
+
+```text
+spam_detector.py   Tkinter app, preprocessing and model training
+test_model.py      Command-line classifier
+convert_data.py    Dataset conversion helper
+run.py             Menu that launches the scripts above
+mail_data.csv      Labelled dataset
+spam_nlp/          Saved vectorizer and model
 ```
 
-### GUI Application
+## Built with
 
-Run the main application with a graphical user interface:
-
-```bash
-python spam_detector.py
-```
-
-### Command Line Testing
-
-For quick testing from the command line:
-
-```bash
-python test_model.py "Your email text to analyze here"
-```
-
-Or run without arguments to enter text interactively:
-
-```bash
-python test_model.py
-```
-
-## 🔍 How It Works
-
-### Data Preprocessing
-
-1. **Text Cleaning** - Removes special characters and converts text to lowercase
-2. **Tokenization** - Breaks text into individual words
-3. **Lemmatization** - Reduces words to their base form (e.g., "running" → "run")
-4. **Stopword Removal** - Eliminates common words that don't add meaning
-
-### Machine Learning Model
-
-The application uses a Linear Support Vector Classifier (LinearSVC) to classify emails. This model:
-
-- Is trained on a dataset of 5,000+ labeled emails
-- Uses a bag-of-words approach with CountVectorizer
-- Achieves high precision and recall for spam detection
-
-## 📁 Project Structure
-
-```
-spam-email-detector/
-├── spam_detector.py        # Main application file with GUI
-├── test_model.py           # Command-line test tool
-├── convert_data.py         # Data conversion utility
-├── run.py                  # Runner script with menu interface
-├── cleanup.py              # Project cleanup utility
-├── requirements.txt        # Project dependencies
-├── README.md               # Project documentation
-├── HOW_TO_RUN.md           # Detailed instructions
-├── .gitignore              # Git ignore file
-├── mail_data.csv           # Dataset in CSV format
-└── spam_nlp/               # Directory for saved models
-    ├── cv.pkl              # Saved CountVectorizer
-    └── svm.pkl             # Saved SVM model
-```
-
-## 🛠️ Technologies Used
-
-- **Python** - Core programming language
-- **scikit-learn** - Machine learning library for the SVM model
-- **NLTK** - Natural Language Toolkit for text processing
-- **Pandas** - Data manipulation and analysis
-- **Tkinter** - GUI framework
-
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
----
-
-<div align="center">
-  <p>Developed with ❤️ by <a href="https://github.com/burhanaqeel">Burhan Aqeel</a></p>
-  <p>Star ⭐ this repository if you find it useful!</p>
-</div>
+Python, scikit-learn, NLTK, pandas and Tkinter.
