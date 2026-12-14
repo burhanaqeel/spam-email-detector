@@ -2,6 +2,10 @@
 
 A desktop app that classifies a message as spam or not spam. It cleans and lemmatizes the text with NLTK, turns it into word counts with scikit-learn's `CountVectorizer`, and classifies it with a `LinearSVC` model. The interface is built with Tkinter.
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white) ![NLTK](https://img.shields.io/badge/NLTK-154F5B?style=flat) ![Tkinter](https://img.shields.io/badge/Tkinter-FFD43B?style=flat) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
+
+![The app flagging a prize-claim text message as spam](docs/images/app.png)
+
 ## Quick start
 
 You need Python 3.8 or later with Tkinter, which ships with the standard Python installers.
